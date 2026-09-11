@@ -44,9 +44,25 @@ Aliases: `tr`, `trusted-router`, `trustedrouter.com`, `quillrouter`,
 ## What it declares
 
 - `base_url` `https://api.trustedrouter.com/v1`, `auth_type` `api_key`
-- reasoning payloads passed through in OpenRouter/OpenAI-compatible form
-- live model catalog from `{base_url}/models`, cached per process;
-  `trustedrouter/auto` as the offline fallback
+- live model catalog from `{base_url}/models`, cached per endpoint; the
+  routing aliases (`trustedrouter/auto`, `/fast`, `/cheap`, `/zdr`, `/e2e`)
+  as the offline fallback — they are server-resolved, so they never retire
+- reasoning payloads passed through in OpenRouter/OpenAI-compatible form,
+  and *omitted* for models the catalog declares as accepting none
+- vision support, with the default vision model and the cheap auxiliary
+  model read off the live catalog rather than pinned in source
+
+TrustedRouter is a router, so what the wire accepts varies per model, not per
+provider. The capability hooks (`supported_reasoning_efforts`,
+`build_api_kwargs_extras`, `default_vision_model`, `resolve_aux_model`) answer
+from the cached catalog and return "unknown" while cold — they never make a
+request on the hot path.
+
+One subtlety worth knowing if you extend this: a routing alias' catalog row
+describes the *alias*, not the model that will serve the call —
+`trustedrouter/auto` lists only `max_tokens` yet reaches models that take tools
+and reasoning. The plugin therefore never reads a negative capability verdict
+off an alias row.
 
 ## Test
 

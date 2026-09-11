@@ -28,9 +28,18 @@ class _StubProfile:
     def __init__(self, **kwargs):
         self.__dict__.update(kwargs)
 
-    def fetch_models(self, *, api_key=None, timeout=8.0):
-        # Base default in Hermes hits {base_url}/models; the stub returns None so
-        # tests never make network calls.
+    def fetch_models(self, *, api_key=None, base_url=None, timeout=8.0):
+        # Mirrors the real base signature (Hermes passes base_url
+        # unconditionally). Returns None so tests never make network calls.
+        return None
+
+    def resolve_aux_model(self, *, vision=False):
+        return ""
+
+    def default_vision_model(self):
+        return None
+
+    def supported_reasoning_efforts(self, model):
         return None
 
 
