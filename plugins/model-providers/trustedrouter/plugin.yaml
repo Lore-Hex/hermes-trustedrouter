@@ -1,5 +1,11 @@
-name: trustedrouter-provider
+name: trustedrouter
 kind: model-provider
 version: 1.0.0
-description: TrustedRouter.com end-to-end encrypted OpenRouter-compatible LLM router
+description: TrustedRouter — Hardware-attested, privacy-enforced OpenAI-compatible router across 500+ models
 author: Lore Hex
+requires_hermes: ">=0.22.6"
+requires_env:
+  - name: TRUSTEDROUTER_API_KEY
+    description: TrustedRouter API key
+    url: https://trustedrouter.com/
+    secret: true
